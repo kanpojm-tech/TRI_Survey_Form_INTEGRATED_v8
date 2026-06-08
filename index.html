@@ -105,7 +105,7 @@
         .rating-scale{display:grid;grid-template-columns:repeat(4,1fr);gap:0.4rem}
         @media(max-width:480px){.rating-scale{grid-template-columns:repeat(2,1fr)}}
         .rating-option input{display:none}
-        .rating-option label{display:flex;flex-direction:column;align-items:center;padding:0.6rem 0.4rem;background:var(--bg2);border:2px solid var(--border);border-radius:8px;cursor:pointer;transition:all 0.2s;text-align:center}
+        .rating-option label{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;padding:0.6rem 0.4rem;background:var(--bg2);border:2px solid var(--border);border-radius:8px;cursor:pointer;transition:all 0.2s;text-align:center}
         .rating-option label .score{font-family:'Space Grotesk',sans-serif;font-size:1.15rem;font-weight:700;margin-bottom:0.15rem}
         .rating-option label .desc{font-size:0.65rem;color:var(--text2);line-height:1.2}
         .rating-option:nth-child(1) label .score{color:var(--red)}
@@ -152,6 +152,8 @@
         .floating-progress .bar{width:100px;height:5px;background:var(--bg3);border-radius:3px;overflow:hidden}
         .floating-progress .bar-fill{height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:3px;transition:width 0.3s}
         @media(max-width:768px){.floating-progress{bottom:1rem;right:1rem;left:1rem}.floating-progress .bar{width:100%}}
+        .main.has-floating-progress{padding-bottom:6.5rem}
+        @media(max-width:768px){.main.has-floating-progress{padding-bottom:5.5rem}}
     </style>
 </head>
 <body>
@@ -760,8 +762,10 @@ function updateProgress() {
     
     if (currentStep === 3 && answered > 0) {
         document.getElementById('floatingProgress').classList.add('visible');
+        document.querySelector('.main').classList.add('has-floating-progress');
     } else {
         document.getElementById('floatingProgress').classList.remove('visible');
+        document.querySelector('.main').classList.remove('has-floating-progress');
     }
 }
 
